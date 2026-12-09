@@ -556,11 +556,11 @@ main { position: relative; z-index: 1; }
 .text-neon { color: var(--neon-green); }
 
 /* ===== CONTACT ===== */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
 .contact-card {
   text-align: center; text-decoration: none;
   background: var(--bg-panel); border: 1px solid var(--border-green);
-  border-radius: var(--radius); padding: 1.75rem 1.25rem;
+  border-radius: var(--radius); padding: 1.6rem 0.9rem;
   transition: var(--transition); display: block;
 }
 .contact-card:hover {

@@ -362,6 +362,7 @@
         tone: 'cyan',
         lines: [
           'Email: ihackpy@protonmail.com',
+          'LinkedIn: https://www.linkedin.com/in/ihackpy/',
           'GitHub: https://github.com/IHackPy',
           'TryHackMe: https://tryhackme.com/p/ihackpy'
         ]
