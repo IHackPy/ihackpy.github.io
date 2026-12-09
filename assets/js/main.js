@@ -1,0 +1,282 @@
+(() => {
+  'use strict';
+
+  // ===== MATRIX RAIN =====
+  const canvas = document.getElementById('matrixCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01010011010010100110100101001101001010011010010100110';
+    let width = 0;
+    let height = 0;
+    let drops = [];
+
+    function initMatrix() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const fontSize = 14;
+      const columns = Math.floor(width / fontSize);
+      drops = Array(columns).fill(1);
+    }
+
+    function drawMatrix() {
+      if (!ctx) return;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#00ff41';
+      ctx.font = '14px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * 14, drops[i] * 14);
+        if (drops[i] * 14 > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    initMatrix();
+    window.addEventListener('resize', initMatrix);
+    setInterval(drawMatrix, 50);
+  }
+
+  // ===== MOBILE MENU =====
+  const hamburger = document.getElementById('hamburger');
+  const navLinksList = document.getElementById('navLinks');
+  if (hamburger && navLinksList) {
+    hamburger.addEventListener('click', () => {
+      navLinksList.classList.toggle('open');
+    });
+    navLinksList.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinksList.classList.remove('open'));
+    });
+  }
+
+  // ===== ACTIVE NAV ON SCROLL =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  function updateActiveNav() {
+    if (!sections.length) return;
+    let current = sections[0].id;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+    if (atBottom) {
+      current = sections[sections.length - 1].id;
+    } else {
+      sections.forEach((s) => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+    }
+    navLinks.forEach((link) => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  updateActiveNav();
+
+  // ===== SCROLL REVEAL (handles jump-scrolling too) =====
+  const revealEls = document.querySelectorAll('.reveal');
+  function revealVisibleOrPassed() {
+    revealEls.forEach((el) => {
+      if (el.classList.contains('visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 40) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  const observer = new IntersectionObserver((entries) => {
+    let delayIdx = 0;
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const delay = Math.min(delayIdx++, 4) * 50;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  revealEls.forEach((el) => observer.observe(el));
+  window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 100));
+  revealVisibleOrPassed();
+
+  // ===== CLASSIFIED GARTNER CARD: KABOOM + BROKEN MATRIX =====
+  const gartnerCard = document.getElementById('gartnerCard');
+  const decryptBtn = document.getElementById('decryptGartnerBtn');
+  const rebootBtn = document.getElementById('rebootGartnerBtn');
+  const countdownEl = document.getElementById('gartnerCountdown');
+  const probeStatusEl = document.getElementById('gartnerProbeStatus');
+  const defaultView = document.getElementById('gartnerDefaultView');
+  const detonatedView = document.getElementById('gartnerDetonatedView');
+  const classifiedCanvas = document.getElementById('classifiedMatrixCanvas');
+
+  if (gartnerCard && decryptBtn && rebootBtn && defaultView && detonatedView && classifiedCanvas) {
+    const cCtx = classifiedCanvas.getContext('2d');
+    const brokenGlyphs = ['0', '1', 'X', '#', '!', '?', 'ERR', '0xDEAD', '403', 'アイ', 'カキ', 'シス'];
+    const blastColors = ['#ff0040', '#ff6600', '#00ff41', '#00f0ff'];
+    let countdownTimer = null;
+    let kaboomTimeout = null;
+    let rafId = null;
+    let drops = [];
+    let particles = [];
+
+    function setProbeStatus(text) {
+      if (probeStatusEl) {
+        probeStatusEl.textContent = text;
+      }
+    }
+
+    function sizeCardCanvas() {
+      classifiedCanvas.width = gartnerCard.clientWidth;
+      classifiedCanvas.height = gartnerCard.clientHeight;
+      const cols = Math.max(1, Math.floor(classifiedCanvas.width / 16));
+      drops = Array.from({ length: cols }, () => Math.floor(Math.random() * 12));
+    }
+
+    function spawnBlastParticles() {
+      const cx = classifiedCanvas.width / 2;
+      const cy = classifiedCanvas.height / 2;
+      particles = Array.from({ length: 48 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.02,
+          glyph: brokenGlyphs[Math.floor(Math.random() * brokenGlyphs.length)],
+          color: blastColors[Math.floor(Math.random() * blastColors.length)]
+        };
+      });
+    }
+
+    function renderBrokenMatrix() {
+      if (!cCtx) return;
+      const cw = classifiedCanvas.width;
+      const ch = classifiedCanvas.height;
+
+      cCtx.fillStyle = 'rgba(10, 0, 4, 0.16)';
+      cCtx.fillRect(0, 0, cw, ch);
+      cCtx.font = '13px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        if (Math.random() > 0.32) {
+          const glyph = brokenGlyphs[Math.floor(Math.random() * brokenGlyphs.length)];
+          cCtx.fillStyle = Math.random() > 0.35 ? '#ff0040' : '#00ff41';
+          const jitterX = (Math.random() - 0.5) * 4;
+          cCtx.fillText(glyph, i * 16 + jitterX, drops[i] * 16);
+        }
+        if (drops[i] * 16 > ch && Math.random() > 0.92) {
+          drops[i] = 0;
+        } else {
+          drops[i] += Math.random() > 0.2 ? 1 : 0;
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        cCtx.save();
+        cCtx.globalAlpha = p.life;
+        cCtx.fillStyle = p.color;
+        cCtx.fillText(p.glyph, p.x, p.y);
+        cCtx.restore();
+      }
+
+      rafId = window.requestAnimationFrame(renderBrokenMatrix);
+    }
+
+    function stopCardFx() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      if (kaboomTimeout) {
+        clearTimeout(kaboomTimeout);
+        kaboomTimeout = null;
+      }
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (cCtx) {
+        cCtx.clearRect(0, 0, classifiedCanvas.width, classifiedCanvas.height);
+      }
+    }
+
+    function detonateCard() {
+      sizeCardCanvas();
+      spawnBlastParticles();
+      gartnerCard.classList.add('is-kaboom', 'is-detonated');
+      defaultView.classList.add('is-hidden');
+      detonatedView.classList.remove('is-hidden');
+      setProbeStatus('✖ SELF-DESTRUCT TRIGGERED');
+      if (countdownEl) countdownEl.textContent = '';
+
+      kaboomTimeout = setTimeout(() => {
+        gartnerCard.classList.remove('is-kaboom');
+      }, 750);
+
+      rafId = window.requestAnimationFrame(renderBrokenMatrix);
+    }
+
+    gartnerCard.addEventListener('mouseenter', () => {
+      if (!gartnerCard.classList.contains('is-detonated') && !decryptBtn.disabled) {
+        setProbeStatus('⚠ OSINT PROBE DETECTED');
+      }
+    });
+
+    gartnerCard.addEventListener('mouseleave', () => {
+      if (!gartnerCard.classList.contains('is-detonated') && !decryptBtn.disabled) {
+        setProbeStatus('ZERO-TRUST ENFORCED');
+      }
+    });
+
+    decryptBtn.addEventListener('click', () => {
+      if (decryptBtn.disabled) return;
+      decryptBtn.disabled = true;
+      let remaining = 3;
+      setProbeStatus('⚠ INTRUSION COUNTDOWN');
+      if (countdownEl) countdownEl.textContent = 'SELF-DESTRUCT IN ' + remaining + '...';
+
+      countdownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          if (countdownEl) countdownEl.textContent = 'SELF-DESTRUCT IN ' + remaining + '...';
+        } else {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          detonateCard();
+        }
+      }, 420);
+    });
+
+    rebootBtn.addEventListener('click', () => {
+      stopCardFx();
+      gartnerCard.classList.remove('is-kaboom', 'is-detonated');
+      detonatedView.classList.add('is-hidden');
+      defaultView.classList.remove('is-hidden');
+      decryptBtn.disabled = false;
+      if (countdownEl) countdownEl.textContent = '';
+      setProbeStatus('ZERO-TRUST ENFORCED');
+    });
+
+    window.addEventListener('resize', () => {
+      if (gartnerCard.classList.contains('is-detonated')) {
+        sizeCardCanvas();
+      }
+    });
+  }
+})();
