@@ -69,7 +69,11 @@
             <div class="line"><span class="output yellow">7+ years | Gartner • Wipro/S&amp;P Global • Verizon • TCS</span></div>
             <div class="line"><span class="prompt">└─$ </span><span class="cmd">cat /proc/status</span></div>
             <div class="line"><span class="output red">⚡ ARMED &amp; DANGEROUS — Top 1% TryHackMe Global</span></div>
-            <div class="line"><span class="prompt">└─$ </span><span class="cmd cursor-blink">_</span></div>
+            <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+            <form id="terminalForm" class="terminal-input-line" autocomplete="off">
+              <label for="terminalInput" class="prompt">└─$&nbsp;</label>
+              <input id="terminalInput" class="terminal-input" type="text" spellcheck="false" aria-label="Interactive terminal command input" placeholder="type 'help' + Enter..." />
+            </form>
           </div>
         </div>
 
@@ -86,6 +90,9 @@
           <a href="#experience" class="btn btn-ghost">
             <i class="fas fa-terminal"></i> View Exploits
           </a>
+          <button type="button" class="btn btn-ghost" id="printCvBtn">
+            <i class="fas fa-file-shield"></i> Save Redacted CV
+          </button>
         </div>
 
         <div class="hero-stats">
@@ -484,11 +491,11 @@
           <h3>BSides Jaipur Organizer <i class="fas fa-external-link-alt community-ext-icon"></i></h3>
           <p>Help organize Security BSides Jaipur — a community-driven conference connecting practitioners, researchers, and students in the cybersecurity space.</p>
         </a>
-        <div class="community-card reveal">
+        <a href="https://github.com/IHackPy" target="_blank" rel="noopener noreferrer" class="community-card reveal">
           <div class="cc-icon">📝</div>
-          <h3>Security Researcher</h3>
-          <p>Continuous lab work in offensive security under the handle <strong class="text-neon">ihackpy</strong>. Author of technical security analyses and vulnerability breakdowns.</p>
-        </div>
+          <h3>Security Researcher <i class="fas fa-external-link-alt community-ext-icon"></i></h3>
+          <p>Continuous lab work in offensive security and custom security tooling under <strong class="text-neon">IHackPy</strong>. Explore repositories, Threat Intel tools like CyberFeed, and technical work on GitHub.</p>
+        </a>
       </div>
     </section>
 

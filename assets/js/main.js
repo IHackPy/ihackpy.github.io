@@ -279,4 +279,157 @@
       }
     });
   }
+
+  // ===== REDACTED PRINTABLE CV =====
+  const printCvBtn = document.getElementById('printCvBtn');
+  if (printCvBtn) {
+    printCvBtn.addEventListener('click', () => {
+      revealVisibleOrPassed();
+      window.print();
+    });
+  }
+
+  // ===== INTERACTIVE HERO TERMINAL =====
+  const terminalForm = document.getElementById('terminalForm');
+  const terminalInput = document.getElementById('terminalInput');
+  const terminalOutput = document.getElementById('terminalOutput');
+  const heroTerminal = document.querySelector('.hero-terminal');
+
+  if (terminalForm && terminalInput && terminalOutput) {
+    const history = [];
+    let historyIdx = -1;
+
+    const commandMap = {
+      help: {
+        tone: 'cyan',
+        lines: [
+          'Available commands: whoami, skills, cyberfeed, certs, contact, security.txt, clear',
+          'Tip: try `sudo` or `cat /var/log/gartner_ops.enc` if you dare.'
+        ]
+      },
+      whoami: {
+        tone: 'green',
+        lines: [
+          'Himanshu Awasthi — Senior Security Engineer & AppSec Specialist (7+ yrs)',
+          'STRIDE Threat Modeling | Secure SDLC | PSIRT/CVSS | Manual Pentesting | Top 1% THM'
+        ]
+      },
+      skills: {
+        tone: 'green',
+        lines: [
+          'Product & AppSec: STRIDE/DREAD, Secure SDLC, PSIRT, SBOM/SCA, OWASP/CWE, CMMC/NIST',
+          'Tooling: Burp Suite Pro, ZAP, Black Duck, Checkmarx, Fortify, Sysdig, Splunk, Radare2',
+          'Code & Cloud: C/C++, Python, Java, Rust, JS | AWS, Azure, Linux, PostgreSQL'
+        ]
+      },
+      cyberfeed: {
+        tone: 'cyan',
+        lines: [
+          'CyberFeed // Daily Threat Intelligence Brain Map (30-day rolling archive)',
+          'URL: https://ihackpy.github.io/CyberFeed/'
+        ]
+      },
+      certs: {
+        tone: 'green',
+        lines: [
+          '9 Verified Credentials: GIAC/SANS SEC560, CPENT (Master), CEH Master & CEHv11,',
+          'CASE Java & .NET, Certified API Security Analyst, ISC2 CC, SC-900/AZ-900, AWS CCP, Claude Associate'
+        ]
+      },
+      contact: {
+        tone: 'cyan',
+        lines: [
+          'Email: ihackpy@protonmail.com',
+          'GitHub: https://github.com/IHackPy',
+          'TryHackMe: https://tryhackme.com/p/ihackpy'
+        ]
+      },
+      'security.txt': {
+        tone: 'cyan',
+        lines: [
+          'RFC 9116 Policy: https://ihackpy.github.io/.well-known/security.txt',
+          'Contact: mailto:ihackpy@protonmail.com'
+        ]
+      },
+      sudo: {
+        tone: 'err',
+        lines: ['Permission denied: ihackpy is not in your sudoers file. Nice try.']
+      },
+      'cat /var/log/gartner_ops.enc': {
+        tone: 'err',
+        lines: ['[REDACTED // NDA_LOCKED] Nice try. Scroll to #experience and click Decrypt Details instead.']
+      }
+    };
+
+    function appendTerminalLine(text, className) {
+      const div = document.createElement('div');
+      div.className = className;
+      div.textContent = text;
+      terminalOutput.appendChild(div);
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = terminalInput.value.trim();
+      if (!raw) return;
+
+      history.push(raw);
+      historyIdx = history.length;
+
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'line';
+      const promptSpan = document.createElement('span');
+      promptSpan.className = 'prompt';
+      promptSpan.textContent = '└─$ ';
+      const cmdSpan = document.createElement('span');
+      cmdSpan.className = 'cmd';
+      cmdSpan.textContent = raw;
+      cmdLine.appendChild(promptSpan);
+      cmdLine.appendChild(cmdSpan);
+      terminalOutput.appendChild(cmdLine);
+
+      const normalized = raw.toLowerCase();
+      if (normalized === 'clear') {
+        terminalOutput.textContent = '';
+      } else if (Object.prototype.hasOwnProperty.call(commandMap, normalized)) {
+        const res = commandMap[normalized];
+        res.lines.forEach((line) => appendTerminalLine(line, 'terminal-res-line ' + res.tone));
+      } else if (normalized.startsWith('sudo ')) {
+        appendTerminalLine('Permission denied: nice try. Stick to `help`.', 'terminal-res-line err');
+      } else {
+        appendTerminalLine('bash: ' + raw + ': command not found (type "help")', 'terminal-res-line err');
+      }
+
+      terminalInput.value = '';
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    });
+
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        if (history.length > 0 && historyIdx > 0) {
+          e.preventDefault();
+          historyIdx -= 1;
+          terminalInput.value = history[historyIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        if (historyIdx < history.length - 1) {
+          e.preventDefault();
+          historyIdx += 1;
+          terminalInput.value = history[historyIdx];
+        } else {
+          historyIdx = history.length;
+          terminalInput.value = '';
+        }
+      }
+    });
+
+    if (heroTerminal) {
+      heroTerminal.addEventListener('click', () => {
+        const selection = window.getSelection();
+        if (!selection || selection.toString().length === 0) {
+          terminalInput.focus();
+        }
+      });
+    }
+  }
 })();

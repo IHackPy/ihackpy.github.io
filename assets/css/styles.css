@@ -611,3 +611,72 @@ footer .ascii-line { color: var(--border-green); margin-bottom: 0.75rem; letter-
   .timeline { padding-left: 2rem; }
   .edu-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 }
+
+/* ===== INTERACTIVE HERO TERMINAL ===== */
+.terminal-output {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 0.35rem;
+}
+.terminal-res-line {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.terminal-res-line.green { color: var(--neon-green); }
+.terminal-res-line.cyan { color: var(--neon-cyan); }
+.terminal-res-line.err { color: var(--neon-red); }
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  caret-color: var(--neon-green);
+}
+.terminal-input::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+/* ===== PRINT / REDACTED CV ===== */
+@media print {
+  * { text-shadow: none !important; box-shadow: none !important; animation: none !important; }
+  body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+  #matrixCanvas, .scanlines, .vignette, .navbar,
+  .hero-actions, .terminal-input-line, .terminal-output,
+  .classified-actions, .btn-reboot, .tool-spotlight-cta,
+  .classified-canvas, .kaboom-shockwave { display: none !important; }
+  .section { padding: 1.2rem 0 !important; max-width: 100% !important; }
+  .hero { min-height: auto !important; padding-top: 0 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero-terminal, .section-header, .skill-card, .tool-spotlight,
+  .exp-card, .cert-card, .edu-card, .community-card, .contact-card,
+  .classified-terminal, .classified-detonated {
+    background: #fff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #111 !important;
+    break-inside: avoid;
+  }
+  .section-header-bar, .hero-terminal-bar, .tool-spotlight-bar { background: #f1f5f9 !important; color: #334155 !important; }
+  .section-title, .exp-role, .tool-spotlight-title, .hero-stat-value,
+  .skill-card h3, .edu-year, .exp-company, .classified-badge,
+  .kaboom-banner, .text-neon, .cert-name { color: #0f172a !important; }
+  .hero-terminal-body .cmd, .hero-terminal-body .output,
+  .hero-desc, .exp-card-body li, .exp-card-body li strong,
+  .cert-desc, .edu-info p, .community-card p, .contact-card .value,
+  .tool-spotlight-desc, .classified-output, .classified-warn, .kaboom-sub {
+    color: #334155 !important;
+  }
+  .skill-tag { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .certs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
