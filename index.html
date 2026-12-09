@@ -33,6 +33,7 @@
   <!-- CRT Effects -->
   <div class="scanlines"></div>
   <div class="vignette"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <nav class="navbar">
@@ -47,7 +48,7 @@
         <li><a href="#community">community</a></li>
         <li><a href="#contact">connect</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <i class="fas fa-terminal"></i>
       </button>
     </div>
@@ -102,19 +103,19 @@
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-value">7+</div>
+            <div class="hero-stat-value" data-count="7" data-suffix="+">7+</div>
             <div class="hero-stat-label">Years Active</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value">9+</div>
+            <div class="hero-stat-value" data-count="9" data-suffix="+">9+</div>
             <div class="hero-stat-label">Certifications</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value">1%</div>
+            <div class="hero-stat-value" data-count="1" data-suffix="%">1%</div>
             <div class="hero-stat-label">THM Global</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value">4</div>
+            <div class="hero-stat-value" data-count="4" data-suffix="">4</div>
             <div class="hero-stat-label">Fortune 500</div>
           </div>
         </div>

@@ -50,19 +50,62 @@
   // ===== MOBILE MENU =====
   const hamburger = document.getElementById('hamburger');
   const navLinksList = document.getElementById('navLinks');
+  function closeMobileMenu() {
+    if (!hamburger || !navLinksList) return;
+    navLinksList.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
   if (hamburger && navLinksList) {
     hamburger.addEventListener('click', () => {
-      navLinksList.classList.toggle('open');
+      const isOpen = navLinksList.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
     });
     navLinksList.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => navLinksList.classList.remove('open'));
+      link.addEventListener('click', closeMobileMenu);
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinksList.classList.contains('open')) {
+        closeMobileMenu();
+        hamburger.focus();
+      }
+    });
+  }
+
+  // ===== SCROLL PROGRESS & ACTIVE NAV =====
+  const scrollProgress = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+  }
+
+  // ===== HERO STAT COUNT-UP =====
+  const statValues = document.querySelectorAll('.hero-stat-value[data-count]');
+  if (statValues.length && !prefersReducedMotion) {
+    const start = performance.now();
+    const duration = 700;
+    function stepStats(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      statValues.forEach((el) => {
+        const target = Number(el.getAttribute('data-count')) || 0;
+        const suffix = el.getAttribute('data-suffix') || '';
+        const val = Math.max(1, Math.round(target * eased));
+        el.textContent = (progress >= 1 ? target : val) + suffix;
+      });
+      if (progress < 1) {
+        window.requestAnimationFrame(stepStats);
+      }
+    }
+    window.requestAnimationFrame(stepStats);
   }
 
   // ===== ACTIVE NAV ON SCROLL =====
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   function updateActiveNav() {
+    updateScrollProgress();
     if (!sections.length) return;
     let current = sections[0].id;
     const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
@@ -237,6 +280,7 @@
     function detonateCard() {
       sizeCardCanvas();
       spawnBlastParticles();
+      gartnerCard.classList.remove('is-arming');
       gartnerCard.classList.add('is-kaboom', 'is-detonated');
       defaultView.classList.add('is-hidden');
       detonatedView.classList.remove('is-hidden');
@@ -269,6 +313,7 @@
     decryptBtn.addEventListener('click', () => {
       if (decryptBtn.disabled) return;
       decryptBtn.disabled = true;
+      gartnerCard.classList.add('is-arming');
       let remaining = 3;
       setProbeStatus('⚠ INTRUSION COUNTDOWN');
       if (countdownEl) countdownEl.textContent = 'SELF-DESTRUCT IN ' + remaining + '...';
@@ -287,7 +332,7 @@
 
     rebootBtn.addEventListener('click', () => {
       stopCardFx();
-      gartnerCard.classList.remove('is-kaboom', 'is-detonated');
+      gartnerCard.classList.remove('is-arming', 'is-kaboom', 'is-detonated');
       detonatedView.classList.add('is-hidden');
       defaultView.classList.remove('is-hidden');
       decryptBtn.disabled = false;
