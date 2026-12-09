@@ -1,0 +1,5 @@
+# Security Policy for ihackpy.github.io (RFC 9116)
+Contact: mailto:ihackpy@protonmail.com
+Expires: 2027-12-08T23:59:59Z
+Preferred-Languages: en
+Canonical: https://ihackpy.github.io/.well-known/security.txt
