@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>himanshu@security:~$ whoami</title>
-  <meta name="description" content="Himanshu Awasthi — Senior Security Engineer & Application Security Specialist" />
+  <meta name="description" content="Himanshu Awasthi — Senior Security Engineer & Application Security Specialist with 7+ years of experience in Threat Modeling, Secure SDLC, AppSec, and Pentesting." />
+  <link rel="canonical" href="https://ihackpy.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ihackpy.github.io/" />
+  <meta property="og:title" content="Himanshu Awasthi — Senior Security Engineer | AppSec Specialist" />
+  <meta property="og:description" content="7+ years safeguarding enterprise software, cloud platforms, and connected systems. Threat modeling, Secure SDLC, PSIRT, Pentesting, and CyberFeed Threat Intel." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Himanshu Awasthi — Senior Security Engineer" />
+  <meta name="twitter:description" content="Senior Security Engineer & Application Security Specialist • Top 1% TryHackMe • Creator of CyberFeed." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23000000' stroke='%2300ff41' stroke-width='3'/%3E%3Ctext x='11' y='43' font-family='monospace' font-size='30' font-weight='bold' fill='%2300ff41'%3E%3E_%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -283,7 +292,7 @@
     .hero-stat-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.25rem; }
 
     /* ===== SKILLS GRID ===== */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .skill-card {
       background: var(--bg-panel); border: 1px solid var(--border-green);
       border-radius: var(--radius); overflow: hidden; transition: var(--transition);
@@ -315,6 +324,44 @@
       transition: var(--transition);
     }
     .skill-tag:hover { border-color: var(--neon-green); color: var(--neon-green); background: rgba(0,255,65,0.08); }
+
+    /* ===== BUILT TOOLS / CYBERFEED SPOTLIGHT ===== */
+    .tool-spotlight {
+      margin-top: 1.5rem;
+      background: var(--bg-panel); border: 1px solid var(--border-bright);
+      border-radius: var(--radius); overflow: hidden; transition: var(--transition);
+      box-shadow: 0 0 24px rgba(0,255,65,0.06);
+    }
+    .tool-spotlight:hover { box-shadow: 0 0 30px rgba(0,255,65,0.14); border-color: var(--neon-green); }
+    .tool-spotlight-bar {
+      padding: 0.55rem 1.25rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-green); background: rgba(0,255,65,0.05);
+      font-size: 0.7rem; color: var(--text-muted);
+    }
+    .tool-live-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      color: var(--neon-green); font-weight: 600; letter-spacing: 1px; font-size: 0.68rem;
+    }
+    .tool-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green-glow); animation: blink 1.5s ease-in-out infinite;
+    }
+    .tool-spotlight-body {
+      padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 1.75rem; flex-wrap: wrap;
+    }
+    .tool-spotlight-info { flex: 1; min-width: 260px; }
+    .tool-spotlight-title {
+      font-family: var(--display); font-size: 1.15rem; font-weight: 700;
+      color: #fff; letter-spacing: 1px; margin-bottom: 0.45rem;
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .tool-spotlight-title .accent { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan-glow); }
+    .tool-spotlight-desc {
+      font-size: 0.82rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 1rem; max-width: 760px;
+    }
+    .tool-spotlight-cta { flex-shrink: 0; }
 
     /* ===== EXPERIENCE TIMELINE ===== */
     .timeline { position: relative; padding-left: 2.5rem; }
@@ -480,6 +527,7 @@
       .hero-stats { gap: 0.75rem; }
       .hero-stat { padding: 0.75rem 1rem; flex: 1; min-width: 120px; }
       .section { padding: 4rem 1.25rem; }
+      .skills-grid { grid-template-columns: 1fr; }
       .certs-grid { grid-template-columns: 1fr; }
       .timeline { padding-left: 2rem; }
       .edu-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
@@ -578,10 +626,10 @@
       <div class="section-header reveal">
         <div class="section-header-bar">
           <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-          <span>arsenal.sh — loaded</span>
+          <span>arsenal.sh — 4 domains + CyberFeed</span>
         </div>
         <div class="section-header-content">
-          <div class="section-label">technical arsenal</div>
+          <div class="section-label">technical arsenal &amp; built tools</div>
           <h2 class="section-title">Weapons of Choice</h2>
         </div>
       </div>
@@ -665,6 +713,39 @@
               <span class="skill-tag">PostgreSQL</span>
               <span class="skill-tag">MySQL</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Built Tool Spotlight: CyberFeed -->
+      <div class="tool-spotlight reveal">
+        <div class="tool-spotlight-bar">
+          <span><i class="fas fa-diagram-project" style="color:var(--neon-cyan);margin-right:0.4rem;"></i>custom_tools/cyberfeed.app — Self-Built Threat Intel Tool</span>
+          <span class="tool-live-badge"><span class="tool-live-dot"></span> LIVE // DAILY SYNC</span>
+        </div>
+        <div class="tool-spotlight-body">
+          <div class="tool-spotlight-info">
+            <div class="tool-spotlight-title">
+              <span>CyberFeed</span>
+              <span class="accent">// Daily Threat Intelligence Brain Map</span>
+            </div>
+            <p class="tool-spotlight-desc">
+              Built and hosted an interactive, self-updating Cybersecurity &amp; Threat Intelligence knowledge graph with a 30-day rolling archive. Maps live CVEs, CISA KEV advisories, AI/Agentic risks, Cloud &amp; SaaS vulnerabilities, GRC controls, endpoint threats, and threat actors across Brain Map, Mind Map, and Graph views.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">CISA KEV &amp; CVEs</span>
+              <span class="skill-tag">AI &amp; Agentic Threats</span>
+              <span class="skill-tag">Cloud &amp; SaaS</span>
+              <span class="skill-tag">GRC &amp; Controls</span>
+              <span class="skill-tag">MITRE ATT&amp;CK TTPs</span>
+              <span class="skill-tag">NIST / ISO / OWASP</span>
+              <span class="skill-tag">Interactive Threat Graph</span>
+            </div>
+          </div>
+          <div class="tool-spotlight-cta">
+            <a href="https://ihackpy.github.io/CyberFeed/" target="_blank" rel="noopener" class="btn btn-hack">
+              <i class="fas fa-satellite-dish"></i> Launch CyberFeed <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -760,7 +841,7 @@
               <div class="exp-role">Application Security Analyst</div>
               <div class="exp-meta">
                 <span><i class="fas fa-calendar-alt"></i> February 2019 – February 2022</span>
-                <span><i class="fas fa-map-marker-alt"></i> Thiruvananthapuram, India</span>
+                <span><i class="fas fa-map-marker-alt"></i> Mumbai, India</span>
               </div>
             </div>
             <div class="exp-card-body">
@@ -986,25 +1067,48 @@
     // ===== ACTIVE NAV ON SCROLL =====
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => { if (scrollY >= s.offsetTop - 100) current = s.id; });
+    function updateActiveNav() {
+      let current = sections[0].id;
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+      if (atBottom) {
+        current = sections[sections.length - 1].id;
+      } else {
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      }
       navLinks.forEach(l => {
         l.classList.remove('active');
         if (l.getAttribute('href') === '#' + current) l.classList.add('active');
       });
-    });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('hashchange', updateActiveNav);
+    updateActiveNav();
 
-    // ===== SCROLL REVEAL =====
+    // ===== SCROLL REVEAL (handles jump-scrolling too) =====
+    const revealEls = document.querySelectorAll('.reveal');
+    function revealVisibleOrPassed() {
+      revealEls.forEach(el => {
+        if (el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 40) {
+          el.classList.add('visible');
+        }
+      });
+    }
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
+      let delayIdx = 0;
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          const delay = Math.min(delayIdx++, 4) * 50;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }, { threshold: 0.05 });
+    revealEls.forEach(el => observer.observe(el));
+    window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 100));
+    revealVisibleOrPassed();
   </script>
 </body>
 </html>
