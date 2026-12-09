@@ -370,7 +370,7 @@
       help: {
         tone: 'cyan',
         lines: [
-          'Available commands: whoami, skills, cyberfeed, certs, contact, security.txt, clear',
+          'Available commands: whoami, skills, cyberfeed, scopeguard, certs, contact, security.txt, clear',
           'Tip: try `sudo` or `cat /var/log/gartner_ops.enc` if you dare.'
         ]
       },
@@ -394,6 +394,14 @@
         lines: [
           'CyberFeed // Daily Threat Intelligence Brain Map (30-day rolling archive)',
           'URL: https://ihackpy.github.io/CyberFeed/'
+        ]
+      },
+      scopeguard: {
+        tone: 'cyan',
+        lines: [
+          'ScopeGuard // Zero-Trust AI Agent & MCP Permission Auditor (100% client-side)',
+          'Live: https://ihackpy.github.io/ScopeGuard/',
+          'Repo: https://github.com/IHackPy/ScopeGuard'
         ]
       },
       certs: {

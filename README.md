@@ -2,8 +2,9 @@
 
 Personal security engineering portfolio for **Himanshu Awasthi** — live at [https://ihackpy.github.io/](https://ihackpy.github.io/).
 
-## Featured Project
+## Featured Projects
 - **[CyberFeed](https://ihackpy.github.io/CyberFeed/)** — Daily Cybersecurity & Threat Intelligence Brain Map (30-day rolling archive mapping CVEs, CISA KEV advisories, AI/Agentic threats, Cloud & SaaS, GRC controls, and MITRE ATT&CK TTPs).
+- **[ScopeGuard](https://ihackpy.github.io/ScopeGuard/)** ([GitHub](https://github.com/IHackPy/ScopeGuard)) — 100% client-side Zero-Trust AI Agent & MCP (`mcp.json`) permission auditor mapped to OWASP Agentic Top 10 (2026), OWASP LLM (2026), and MCP security standards.
 
 ## Repository Structure
 - `index.html` — Portfolio page with interactive hero terminal, redacted current-role Easter egg, and print-friendly CV layout.

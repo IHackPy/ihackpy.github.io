@@ -322,7 +322,11 @@ main { position: relative; z-index: 1; }
 .tool-spotlight-desc {
   font-size: 0.82rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 1rem; max-width: 760px;
 }
-.tool-spotlight-cta { flex-shrink: 0; }
+.tool-spotlight-desc code {
+  font-family: var(--mono); color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08); padding: 0.1rem 0.35rem; border-radius: 2px;
+}
+.tool-spotlight-cta { flex: 0 1 auto; max-width: 100%; min-width: 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 .ext-icon { font-size: 0.7rem; }
 
 /* ===== EXPERIENCE TIMELINE ===== */
