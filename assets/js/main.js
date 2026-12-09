@@ -1,6 +1,10 @@
 (() => {
   'use strict';
 
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
   // ===== MATRIX RAIN =====
   const canvas = document.getElementById('matrixCanvas');
   if (canvas) {
@@ -36,7 +40,11 @@
 
     initMatrix();
     window.addEventListener('resize', initMatrix);
-    setInterval(drawMatrix, 50);
+    if (prefersReducedMotion) {
+      drawMatrix();
+    } else {
+      setInterval(drawMatrix, 50);
+    }
   }
 
   // ===== MOBILE MENU =====
@@ -91,13 +99,21 @@
     let delayIdx = 0;
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const delay = Math.min(delayIdx++, 4) * 50;
-        setTimeout(() => entry.target.classList.add('visible'), delay);
+        if (prefersReducedMotion) {
+          entry.target.classList.add('visible');
+        } else {
+          const delay = Math.min(delayIdx++, 4) * 50;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+        }
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.05 });
-  revealEls.forEach((el) => observer.observe(el));
+  if (prefersReducedMotion) {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  } else {
+    revealEls.forEach((el) => observer.observe(el));
+  }
   window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
   window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 100));
   revealVisibleOrPassed();
@@ -195,7 +211,9 @@
         cCtx.restore();
       }
 
-      rafId = window.requestAnimationFrame(renderBrokenMatrix);
+      if (!prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(renderBrokenMatrix);
+      }
     }
 
     function stopCardFx() {
@@ -229,7 +247,11 @@
         gartnerCard.classList.remove('is-kaboom');
       }, 750);
 
-      rafId = window.requestAnimationFrame(renderBrokenMatrix);
+      if (prefersReducedMotion) {
+        renderBrokenMatrix();
+      } else {
+        rafId = window.requestAnimationFrame(renderBrokenMatrix);
+      }
     }
 
     gartnerCard.addEventListener('mouseenter', () => {

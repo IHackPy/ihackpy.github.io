@@ -1,0 +1,78 @@
+name: Security & Hygiene Lint
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  security-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Run static security checks
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # 1. Required OpSec & SEO files
+          for f in .nojekyll .well-known/security.txt robots.txt sitemap.xml assets/img/og-preview.png; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing required file: $f"
+              exit 1
+            fi
+          done
+
+          # 2. Disallow inline <style>, style= attributes, or inline <script>
+          if grep -rnE "<style|style=" index.html 404.html; then
+            echo "::error::Inline style detected in HTML"
+            exit 1
+          fi
+          if grep -rn "<script" index.html 404.html | grep -vE 'src="assets/js/[a-zA-Z0-9._-]+\.js"'; then
+            echo "::error::Inline or unapproved script tag detected in HTML"
+            exit 1
+          fi
+
+          # 3. Require strict CSP without unsafe-inline / unsafe-eval
+          for html in index.html 404.html; do
+            if ! grep -q 'http-equiv="Content-Security-Policy"' "$html"; then
+              echo "::error::Missing CSP meta tag in $html"
+              exit 1
+            fi
+            if grep -qE "unsafe-inline|unsafe-eval" "$html"; then
+              echo "::error::Unsafe CSP directive in $html"
+              exit 1
+            fi
+          done
+
+          # 4. Require SRI on cdnjs stylesheet
+          if ! grep -qE 'cdnjs\.cloudflare\.com.*integrity="sha512-' index.html; then
+            echo "::error::Missing SRI integrity hash on cdnjs asset in index.html"
+            exit 1
+          fi
+
+          # 5. Require rel="noopener noreferrer" on target="_blank" links
+          if grep -rn 'target="_blank"' index.html 404.html | grep -v 'rel="noopener noreferrer"'; then
+            echo "::error::target=_blank link missing rel=noopener noreferrer"
+            exit 1
+          fi
+
+          # 6. Disallow dangerous DOM/JS sinks and phone exposure
+          if grep -rnE "innerHTML|outerHTML|document\.write|\beval\(|new Function" assets/js/; then
+            echo "::error::Dangerous JS sink detected"
+            exit 1
+          fi
+          if grep -rnE "tel:|7310476826" index.html 404.html; then
+            echo "::error::Phone exposure detected in HTML"
+            exit 1
+          fi
+
+          echo "All static security & hygiene checks passed."
